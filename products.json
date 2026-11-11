@@ -1,0 +1,58 @@
+
+[
+    {
+        "id": 1,
+        "name": "Laptop",
+        "price": 35000.00,
+        "in_stock": true,
+        "tags": ["electronics", "computer", "technology"],
+        "supplier": {
+            "name": "Tech Solutions Inc.",
+            "contact": "09123456789"
+        }
+    },
+    {
+        "id": 2,
+        "name": "Wireless Mouse",
+        "price": 750.50,
+        "in_stock": true,
+        "tags": ["electronics", "accessories"],
+        "supplier": {
+            "name": "Gadget World",
+            "contact": "09234567890"
+        }
+    },
+    {
+        "id": 3,
+        "name": "Mechanical Keyboard",
+        "price": 2500.00,
+        "in_stock": false,
+        "tags": ["electronics", "computer", "accessories"],
+        "supplier": {
+            "name": "Tech Solutions Inc.",
+            "contact": "09123456789"
+        }
+    },
+    {
+        "id": 4,
+        "name": "USB Flash Drive",
+        "price": 450.00,
+        "in_stock": true,
+        "tags": ["storage", "electronics"],
+        "supplier": {
+            "name": "Digital Store",
+            "contact": "09345678901"
+        }
+    },
+    {
+        "id": 5,
+        "name": "Monitor",
+        "price": 8500.00,
+        "in_stock": false,
+        "tags": ["electronics", "computer", "display"],
+        "supplier": {
+            "name": "Computer Hub",
+            "contact": "09456789012"
+        }
+    }
+]
