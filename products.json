@@ -1,11 +1,13 @@
-
 [
     {
         "id": 1,
-        "name": "Laptop",
-        "price": 35000.00,
-        "in_stock": true,
-        "tags": ["electronics", "computer", "technology"],
+        "name": "Updated Gaming Mouse",
+        "price": 1800,
+        "in_stock": false,
+        "tags": [
+            "electronics",
+            "gaming"
+        ],
         "supplier": {
             "name": "Tech Solutions Inc.",
             "contact": "09123456789"
@@ -14,9 +16,12 @@
     {
         "id": 2,
         "name": "Wireless Mouse",
-        "price": 750.50,
+        "price": 750.5,
         "in_stock": true,
-        "tags": ["electronics", "accessories"],
+        "tags": [
+            "electronics",
+            "accessories"
+        ],
         "supplier": {
             "name": "Gadget World",
             "contact": "09234567890"
@@ -25,9 +30,13 @@
     {
         "id": 3,
         "name": "Mechanical Keyboard",
-        "price": 2500.00,
+        "price": 2500.0,
         "in_stock": false,
-        "tags": ["electronics", "computer", "accessories"],
+        "tags": [
+            "electronics",
+            "computer",
+            "accessories"
+        ],
         "supplier": {
             "name": "Tech Solutions Inc.",
             "contact": "09123456789"
@@ -36,9 +45,12 @@
     {
         "id": 4,
         "name": "USB Flash Drive",
-        "price": 450.00,
+        "price": 450.0,
         "in_stock": true,
-        "tags": ["storage", "electronics"],
+        "tags": [
+            "storage",
+            "electronics"
+        ],
         "supplier": {
             "name": "Digital Store",
             "contact": "09345678901"
@@ -47,12 +59,150 @@
     {
         "id": 5,
         "name": "Monitor",
-        "price": 8500.00,
+        "price": 8500.0,
         "in_stock": false,
-        "tags": ["electronics", "computer", "display"],
+        "tags": [
+            "electronics",
+            "computer",
+            "display"
+        ],
         "supplier": {
             "name": "Computer Hub",
             "contact": "09456789012"
         }
+    },
+    {
+        "id": 6,
+        "name": "Laptop",
+        "price": 25000,
+        "in_stock": false,
+        "tags": [],
+        "supplier": {
+            "name": "",
+            "contact": ""
+        }
+    },
+    {
+        "id": 7,
+        "name": "Laptop",
+        "price": 25000,
+        "in_stock": false,
+        "tags": [],
+        "supplier": {
+            "name": "",
+            "contact": ""
+        }
+    },
+    {
+        "id": 8,
+        "name": "Laptop",
+        "price": 25000,
+        "in_stock": false,
+        "tags": [],
+        "supplier": {
+            "name": "",
+            "contact": ""
+        }
+    },
+    {
+        "id": 9,
+        "name": "Laptop",
+        "price": 25000,
+        "in_stock": false,
+        "tags": [],
+        "supplier": {
+            "name": "",
+            "contact": ""
+        }
+    },
+    {
+        "id": 10,
+        "name": "Wireless Mouse",
+        "price": 750.5,
+        "in_stock": true,
+        "tags": [
+            "electronics",
+            "accessories"
+        ]
+    },
+    {
+        "id": 11,
+        "name": "Wireless Mouse",
+        "price": 750.5,
+        "in_stock": true,
+        "tags": [
+            "electronics",
+            "accessories"
+        ]
+    },
+    {
+        "id": 12,
+        "name": "Wireless Mouse",
+        "price": 750.5,
+        "in_stock": true,
+        "tags": [
+            "electronics",
+            "accessories"
+        ]
+    },
+    {
+        "id": 13,
+        "name": "Wireless Mouse",
+        "price": 750.5,
+        "in_stock": true,
+        "tags": [
+            "electronics",
+            "accessories"
+        ]
+    },
+    {
+        "id": 14,
+        "name": "Wireless Mouse",
+        "price": 750.5,
+        "in_stock": true,
+        "tags": [
+            "electronics",
+            "accessories"
+        ]
+    },
+    {
+        "id": 15,
+        "name": "Wireless Mouse",
+        "price": 750.5,
+        "in_stock": true,
+        "tags": [
+            "electronics",
+            "accessories"
+        ]
+    },
+    {
+        "id": 16,
+        "name": "Wireless Mouse",
+        "price": 750.5,
+        "in_stock": true,
+        "tags": [
+            "electronics",
+            "accessories"
+        ]
+    },
+    {
+        "id": 17,
+        "name": "Wireless Mouse",
+        "price": 750.5,
+        "in_stock": true,
+        "tags": [
+            "electronics",
+            "accessories"
+        ]
+    },
+    {
+        "id": 18,
+        "name": "Wireless Mouse",
+        "price": 750.5,
+        "in_stock": true,
+        "tags": [
+            "electronics",
+            "accessories"
+        ]
     }
 ]

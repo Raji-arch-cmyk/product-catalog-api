@@ -5,49 +5,167 @@ import os
 
 app = Flask(__name__)
 
-# Get the path of products.json
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-PRODUCTS_FILE = os.path.join(BASE_DIR, "products.json")
+# JSON file location
+DATA_FILE = "products.json"
 
 
-# Function to load products from JSON file
+# Load products from JSON file
 def load_products():
-    with open(PRODUCTS_FILE, "r", encoding="utf-8") as file:
+    if not os.path.exists(DATA_FILE):
+        return []
+
+    with open(DATA_FILE, "r") as file:
         return json.load(file)
 
 
-# GET /api/products
-# GET /api/products?in_stock=true
+# Save products to JSON file
+def save_products(products):
+    with open(DATA_FILE, "w") as file:
+        json.dump(products, file, indent=4)
+
+
+# Validate incoming product data
+def validate_product(data):
+    errors = {}
+
+    if not isinstance(data, dict):
+        return {"body": "Request body must be a JSON object."}
+
+    # Validate name
+    name = data.get("name")
+
+    if not isinstance(name, str):
+        errors["name"] = "Name is required and must be a string."
+    elif len(name.strip()) < 3 or len(name.strip()) > 100:
+        errors["name"] = "Name must be between 3 and 100 characters."
+
+    # Validate price
+    price = data.get("price")
+
+    if isinstance(price, bool) or not isinstance(price, (int, float)):
+        errors["price"] = "Price must be a number greater than 0."
+    elif price <= 0:
+        errors["price"] = "Price must be a number greater than 0."
+
+    # Validate in_stock
+    in_stock = data.get("in_stock")
+
+    if not isinstance(in_stock, bool):
+        errors["in_stock"] = "In_stock must be a boolean."
+
+    # Validate tags
+    tags = data.get("tags")
+
+    if not isinstance(tags, list):
+        errors["tags"] = "Tags must be an array of strings."
+    elif not all(isinstance(tag, str) for tag in tags):
+        errors["tags"] = "All tags must be strings."
+
+    return errors
+
+
+# GET all products
 @app.route("/api/products", methods=["GET"])
 def get_products():
     products = load_products()
-
-    # Get the in_stock query parameter
-    in_stock = request.args.get("in_stock")
-
-    if in_stock is not None:
-        if in_stock.lower() not in ["true", "false"]:
-            return jsonify({
-                "error": "Invalid in_stock value. Use true or false."
-            }), 400
-
-        filter_value = in_stock.lower() == "true"
-
-        products = [
-            product for product in products
-            if product["in_stock"] == filter_value
-        ]
-
     return jsonify(products), 200
 
 
-# GET /api/products/<id>
+# GET product by ID
 @app.route("/api/products/<int:product_id>", methods=["GET"])
 def get_product(product_id):
     products = load_products()
 
     for product in products:
         if product["id"] == product_id:
+            return jsonify(product), 200
+
+    return jsonify({
+        "error": "Product not found",
+        "product_id": product_id
+    }), 404
+
+
+# POST - Add a new product
+@app.route("/api/products", methods=["POST"])
+def add_product():
+
+    # Check whether request contains JSON
+    if not request.is_json:
+        return jsonify({
+            "status": "error",
+            "errors": {
+                "body": "Request body must be JSON."
+            }
+        }), 415
+
+    data = request.get_json(silent=True)
+
+    errors = validate_product(data)
+
+    if errors:
+        return jsonify({
+            "status": "error",
+            "errors": errors
+        }), 400
+
+    products = load_products()
+
+    # Generate a new product ID
+    new_id = max(
+        [product["id"] for product in products],
+        default=0
+    ) + 1
+
+    new_product = {
+        "id": new_id,
+        "name": data["name"].strip(),
+        "price": data["price"],
+        "in_stock": data["in_stock"],
+        "tags": data["tags"]
+    }
+
+    products.append(new_product)
+    save_products(products)
+
+    return jsonify(new_product), 201
+
+
+# PUT - Update an existing product
+@app.route("/api/products/<int:product_id>", methods=["PUT"])
+def update_product(product_id):
+
+    # Check whether request contains JSON
+    if not request.is_json:
+        return jsonify({
+            "status": "error",
+            "errors": {
+                "body": "Request body must be JSON."
+            }
+        }), 415
+
+    data = request.get_json(silent=True)
+
+    errors = validate_product(data)
+
+    if errors:
+        return jsonify({
+            "status": "error",
+            "errors": errors
+        }), 400
+
+    products = load_products()
+
+    for product in products:
+        if product["id"] == product_id:
+
+            product["name"] = data["name"].strip()
+            product["price"] = data["price"]
+            product["in_stock"] = data["in_stock"]
+            product["tags"] = data["tags"]
+
+            save_products(products)
+
             return jsonify(product), 200
 
     return jsonify({

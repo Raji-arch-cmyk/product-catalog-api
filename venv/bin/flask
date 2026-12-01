@@ -1,4 +1,6 @@
-#!/home/harvey/Desktop/product-catalog-api/venv/bin/python3
+#!/bin/sh
+'''exec' "/home/harvey/Documents/Web System & Tech/product-catalog-api/venv/bin/python3" "$0" "$@"
+' '''
 # -*- coding: utf-8 -*-
 import re
 import sys
