@@ -204,5 +204,35 @@
             "electronics",
             "accessories"
         ]
+    },
+    {
+        "id": 19,
+        "name": "Wireless Mouse",
+        "price": 750.5,
+        "in_stock": true,
+        "tags": [
+            "electronics",
+            "accessories"
+        ]
+    },
+    {
+        "id": 20,
+        "name": "Wireless Mouse",
+        "price": 750.5,
+        "in_stock": true,
+        "tags": [
+            "electronics",
+            "accessories"
+        ]
+    },
+    {
+        "id": 21,
+        "name": "Wireless Mouse",
+        "price": 750.5,
+        "in_stock": true,
+        "tags": [
+            "electronics",
+            "accessories"
+        ]
     }
 ]

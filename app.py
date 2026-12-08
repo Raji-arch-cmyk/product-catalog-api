@@ -2,11 +2,19 @@
 from flask import Flask, jsonify, request
 import json
 import os
+import joblib
 
 app = Flask(__name__)
 
 # JSON file location
 DATA_FILE = "products.json"
+
+# Load the trained category model once when the app starts
+MODEL_FILE = "category_model.joblib"
+category_model = None
+
+if os.path.exists(MODEL_FILE):
+    category_model = joblib.load(MODEL_FILE)
 
 
 # Load products from JSON file
@@ -172,6 +180,79 @@ def update_product(product_id):
         "error": "Product not found",
         "product_id": product_id
     }), 404
+
+
+# POST - Classify a product description using the trained AI model
+@app.route("/api/classify", methods=["POST"])
+def classify_product():
+    # Check whether request contains JSON
+    if not request.is_json:
+        return jsonify({
+            "status": "error",
+            "errors": {
+                "description": "Request body must be JSON."
+            }
+        }), 415
+
+    data = request.get_json(silent=True)
+
+    # Validate that the JSON body is an object
+    if not isinstance(data, dict):
+        return jsonify({
+            "status": "error",
+            "errors": {
+                "description": "Request body must be a JSON object."
+            }
+        }), 400
+
+    # Validate the description field
+    if "description" not in data:
+        return jsonify({
+            "status": "error",
+            "errors": {
+                "description": "Description is required."
+            }
+        }), 400
+
+    description = data["description"]
+
+    if not isinstance(description, str):
+        return jsonify({
+            "status": "error",
+            "errors": {
+                "description": "Description must be a string."
+            }
+        }), 400
+
+    cleaned_description = description.strip()
+
+    if len(cleaned_description) < 10:
+        return jsonify({
+            "status": "error",
+            "errors": {
+                "description": "Description must be at least 10 characters long."
+            }
+        }), 400
+
+    # Make sure the model is available
+    if category_model is None:
+        return jsonify({
+            "status": "error",
+            "errors": {
+                "model": "Category model is not available. Run the training notebook first."
+            }
+        }), 500
+
+    # Predict the category and confidence
+    predicted_category = category_model.predict([cleaned_description])[0]
+    probabilities = category_model.predict_proba([cleaned_description])[0]
+    classes = list(category_model.classes_)
+    confidence = float(probabilities[classes.index(predicted_category)])
+
+    return jsonify({
+        "category": predicted_category,
+        "confidence": round(confidence, 2)
+    }), 200
 
 
 if __name__ == "__main__":
