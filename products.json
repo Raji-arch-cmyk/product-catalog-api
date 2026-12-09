@@ -11,7 +11,10 @@
         "supplier": {
             "name": "Tech Solutions Inc.",
             "contact": "09123456789"
-        }
+        },
+        "description": "Wireless gaming mouse with RGB lighting ergonomic grip and programmable buttons",
+        "category": "Electronics",
+        "category_source": "user"
     },
     {
         "id": 2,
@@ -25,7 +28,10 @@
         "supplier": {
             "name": "Gadget World",
             "contact": "09234567890"
-        }
+        },
+        "description": "Compact wireless optical mouse with USB receiver for laptop and desktop",
+        "category": "Electronics",
+        "category_source": "user"
     },
     {
         "id": 3,
@@ -40,7 +46,10 @@
         "supplier": {
             "name": "Tech Solutions Inc.",
             "contact": "09123456789"
-        }
+        },
+        "description": "Mechanical keyboard with tactile switches RGB backlight and wrist rest",
+        "category": "Electronics",
+        "category_source": "user"
     },
     {
         "id": 4,
@@ -54,7 +63,10 @@
         "supplier": {
             "name": "Digital Store",
             "contact": "09345678901"
-        }
+        },
+        "description": "USB flash drive 64GB portable storage for documents photos and backups",
+        "category": "Electronics",
+        "category_source": "user"
     },
     {
         "id": 5,
@@ -69,7 +81,10 @@
         "supplier": {
             "name": "Computer Hub",
             "contact": "09456789012"
-        }
+        },
+        "description": "27-inch LED monitor full HD display with HDMI port for office and gaming",
+        "category": "Electronics",
+        "category_source": "user"
     },
     {
         "id": 6,
@@ -80,7 +95,10 @@
         "supplier": {
             "name": "",
             "contact": ""
-        }
+        },
+        "description": "Lightweight laptop computer with Intel processor 8GB RAM and 256GB SSD",
+        "category": "Electronics",
+        "category_source": "user"
     },
     {
         "id": 7,
@@ -91,7 +109,10 @@
         "supplier": {
             "name": "",
             "contact": ""
-        }
+        },
+        "description": "Business laptop with 15 inch screen fast processor and long battery life",
+        "category": "Electronics",
+        "category_source": "user"
     },
     {
         "id": 8,
@@ -102,7 +123,10 @@
         "supplier": {
             "name": "",
             "contact": ""
-        }
+        },
+        "description": "Student laptop for school work browsing and online classes",
+        "category": "Electronics",
+        "category_source": "user"
     },
     {
         "id": 9,
@@ -113,7 +137,10 @@
         "supplier": {
             "name": "",
             "contact": ""
-        }
+        },
+        "description": "Gaming laptop with dedicated graphics card and high refresh display",
+        "category": "Electronics",
+        "category_source": "user"
     },
     {
         "id": 10,
@@ -123,7 +150,10 @@
         "tags": [
             "electronics",
             "accessories"
-        ]
+        ],
+        "description": "Bluetooth wireless mouse silent clicks rechargeable portable design",
+        "category": "Electronics",
+        "category_source": "user"
     },
     {
         "id": 11,
@@ -133,7 +163,10 @@
         "tags": [
             "electronics",
             "accessories"
-        ]
+        ],
+        "description": "Wireless mouse for everyday computer use with USB receiver",
+        "category": "Electronics",
+        "category_source": "user"
     },
     {
         "id": 12,
@@ -143,7 +176,10 @@
         "tags": [
             "electronics",
             "accessories"
-        ]
+        ],
+        "description": "Wireless mouse for everyday computer use with USB receiver",
+        "category": "Electronics",
+        "category_source": "user"
     },
     {
         "id": 13,
@@ -153,7 +189,10 @@
         "tags": [
             "electronics",
             "accessories"
-        ]
+        ],
+        "description": "Wireless mouse for everyday computer use with USB receiver",
+        "category": "Electronics",
+        "category_source": "user"
     },
     {
         "id": 14,
@@ -163,7 +202,10 @@
         "tags": [
             "electronics",
             "accessories"
-        ]
+        ],
+        "description": "Wireless mouse for everyday computer use with USB receiver",
+        "category": "Electronics",
+        "category_source": "user"
     },
     {
         "id": 15,
@@ -173,7 +215,10 @@
         "tags": [
             "electronics",
             "accessories"
-        ]
+        ],
+        "description": "Wireless mouse for everyday computer use with USB receiver",
+        "category": "Electronics",
+        "category_source": "user"
     },
     {
         "id": 16,
@@ -183,7 +228,10 @@
         "tags": [
             "electronics",
             "accessories"
-        ]
+        ],
+        "description": "Wireless mouse for everyday computer use with USB receiver",
+        "category": "Electronics",
+        "category_source": "user"
     },
     {
         "id": 17,
@@ -193,7 +241,10 @@
         "tags": [
             "electronics",
             "accessories"
-        ]
+        ],
+        "description": "Wireless mouse for everyday computer use with USB receiver",
+        "category": "Electronics",
+        "category_source": "user"
     },
     {
         "id": 18,
@@ -203,7 +254,10 @@
         "tags": [
             "electronics",
             "accessories"
-        ]
+        ],
+        "description": "Wireless mouse for everyday computer use with USB receiver",
+        "category": "Electronics",
+        "category_source": "user"
     },
     {
         "id": 19,
@@ -213,7 +267,10 @@
         "tags": [
             "electronics",
             "accessories"
-        ]
+        ],
+        "description": "Wireless mouse for everyday computer use with USB receiver",
+        "category": "Electronics",
+        "category_source": "user"
     },
     {
         "id": 20,
@@ -223,7 +280,10 @@
         "tags": [
             "electronics",
             "accessories"
-        ]
+        ],
+        "description": "Wireless mouse for everyday computer use with USB receiver",
+        "category": "Electronics",
+        "category_source": "user"
     },
     {
         "id": 21,
@@ -233,6 +293,219 @@
         "tags": [
             "electronics",
             "accessories"
-        ]
+        ],
+        "description": "Wireless mouse for everyday computer use with USB receiver",
+        "category": "Electronics",
+        "category_source": "user"
+    },
+    {
+        "id": 22,
+        "name": "Sample Product",
+        "price": 10.99,
+        "in_stock": true,
+        "tags": [
+            "new",
+            "featured"
+        ],
+        "category": "General",
+        "category_source": "user"
+    },
+    {
+        "id": 23,
+        "name": "Mechanical Keyboard",
+        "price": 1800,
+        "in_stock": true,
+        "tags": [
+            "electronics",
+            "peripherals"
+        ],
+        "description": "A computer keyboard with mechanical switches and USB connection",
+        "category": "Electronics",
+        "category_source": "ai",
+        "category_confidence": 0.37,
+        "needs_review": true
+    },
+    {
+        "id": 24,
+        "name": "Gaming Mouse",
+        "price": 1500,
+        "in_stock": true,
+        "tags": [
+            "electronics"
+        ],
+        "description": "A high-performance gaming mouse for professional gamers.",
+        "category": "Electronics",
+        "category_source": "ai",
+        "category_confidence": 0.34,
+        "needs_review": true
+    },
+    {
+        "id": 25,
+        "name": "Gaming Mouse",
+        "price": 1500,
+        "in_stock": true,
+        "tags": [
+            "electronics"
+        ],
+        "description": "A high-performance gaming mouse for professional gamers.",
+        "category": "Electronics",
+        "category_source": "ai",
+        "category_confidence": 0.34,
+        "needs_review": true
+    },
+    {
+        "id": 26,
+        "name": "Gaming Mouse",
+        "price": 1500,
+        "in_stock": true,
+        "tags": [
+            "electronics"
+        ],
+        "description": "A high-performance gaming mouse for professional gamers.",
+        "category": "Electronics",
+        "category_source": "ai",
+        "category_confidence": 0.34,
+        "needs_review": true
+    },
+    {
+        "id": 27,
+        "name": "Gaming Mouse",
+        "price": 1500,
+        "in_stock": true,
+        "tags": [
+            "electronics"
+        ],
+        "description": "A high-performance gaming mouse for professional gamers.",
+        "category": "Electronics",
+        "category_source": "ai",
+        "category_confidence": 0.34,
+        "needs_review": true
+    },
+    {
+        "id": 28,
+        "name": "Gaming Mouse",
+        "price": 1500,
+        "in_stock": true,
+        "tags": [
+            "electronics"
+        ],
+        "description": "A high-performance gaming mouse for professional gamers.",
+        "category": "Electronics",
+        "category_source": "ai",
+        "category_confidence": 0.34,
+        "needs_review": true
+    },
+    {
+        "id": 29,
+        "name": "Gaming Mouse",
+        "price": 1500,
+        "in_stock": true,
+        "tags": [
+            "electronics"
+        ],
+        "description": "A high-performance gaming mouse for professional players.",
+        "category": "Electronics",
+        "category_source": "ai",
+        "category_confidence": 0.34,
+        "needs_review": true
+    },
+    {
+        "id": 30,
+        "name": "Gaming Mouse",
+        "price": 1500,
+        "in_stock": true,
+        "tags": [
+            "electronics"
+        ],
+        "description": "A high-performance gaming mouse for pros.",
+        "category": "Electronics",
+        "category_source": "ai",
+        "category_confidence": 0.34,
+        "needs_review": true
+    },
+    {
+        "id": 31,
+        "name": "Mechanical Keyboard",
+        "price": 1800,
+        "in_stock": true,
+        "tags": [
+            "electronics",
+            "peripherals"
+        ],
+        "description": "A computer keyboard with mechanical switches and USB connection",
+        "category": "Electronics",
+        "category_source": "ai",
+        "category_confidence": 0.37,
+        "needs_review": true
+    },
+    {
+        "id": 32,
+        "name": "Mechanical Keyboard",
+        "price": 1800,
+        "in_stock": true,
+        "tags": [
+            "electronics",
+            "peripherals"
+        ],
+        "description": "A computer keyboard with mechanical switches and USB connection",
+        "category": "Electronics",
+        "category_source": "ai",
+        "category_confidence": 0.37,
+        "needs_review": true
+    },
+    {
+        "id": 33,
+        "name": "Mechanical Keyboard",
+        "price": 1800,
+        "in_stock": true,
+        "tags": [
+            "electronics",
+            "peripherals"
+        ],
+        "description": "A computer keyboard with mechanical switches and USB connection",
+        "category": "Electronics",
+        "category_source": "ai",
+        "category_confidence": 0.37,
+        "needs_review": true
+    },
+    {
+        "id": 34,
+        "name": "Sample Product",
+        "price": 10.99,
+        "in_stock": true,
+        "tags": [
+            "new",
+            "featured"
+        ],
+        "category": "General",
+        "category_source": "user"
+    },
+    {
+        "id": 35,
+        "name": "Gaming Mouse",
+        "price": 1500,
+        "in_stock": true,
+        "tags": [
+            "electronics"
+        ],
+        "description": "A high-performance gaming mouse for professional gamers.",
+        "category": "Electronics",
+        "category_source": "ai",
+        "category_confidence": 0.34,
+        "needs_review": true
+    },
+    {
+        "id": 36,
+        "name": "Gaming Mouse",
+        "price": 1500,
+        "in_stock": true,
+        "tags": [
+            "electronics"
+        ],
+        "description": "A high-performance gaming mouse for professional players.",
+        "category": "Electronics",
+        "category_source": "ai",
+        "category_confidence": 0.34,
+        "needs_review": true
     }
 ]

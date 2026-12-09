@@ -1,0 +1,317 @@
+{
+  "info": {
+    "name": "Lab2 Product Catalog AI",
+    "_postman_id": "b7d8f0b2-6a6a-4f7f-9d7d-4c9d5f2f1001",
+    "description": "Postman collection for Laboratory Exercise 2 (Product Catalog API + AI). Run in order. Uses collection variables baseUrl, userProductId, aiProductId, lowConfidenceProductId, similarBaseId. The low-confidence case uses a vague description that produces confidence < 0.60 with the included 40-row model (verified during development: 'Generic product item for daily use' -> ~0.28). The >=0.60 case uses the strongest training-like description; with the included small model confidence may still be below 0.60 - if so, run the documented helper in the report/README to find or create a suitable input and update the request body, do not falsify the result.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:5000" },
+    { "key": "userProductId", "value": "" },
+    { "key": "aiProductId", "value": "" },
+    { "key": "lowConfidenceProductId", "value": "" },
+    { "key": "similarBaseId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "1. Create product with supplied category (user)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Office Chair\",\n  \"price\": 3500,\n  \"in_stock\": true,\n  \"tags\": [\"furniture\", \"office\"],\n  \"description\": \"Ergonomic office chair with lumbar support and adjustable height\",\n  \"category\": \"Furniture\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/products",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "products"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 201', function () {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test('category_source is user and supplied category kept', function () {",
+              "  const jsonData = pm.response.json();",
+              "  pm.expect(jsonData.category).to.eql('Furniture');",
+              "  pm.expect(jsonData.category_source).to.eql('user');",
+              "  pm.expect(jsonData).to.not.have.property('category_confidence');",
+              "  pm.expect(jsonData).to.not.have.property('needs_review');",
+              "  pm.collectionVariables.set('userProductId', jsonData.id);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Create product without category (AI prediction)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Gaming Headset\",\n  \"price\": 2200,\n  \"in_stock\": true,\n  \"tags\": [\"electronics\", \"audio\"],\n  \"description\": \"Wireless gaming headset with surround sound microphone and RGB lights\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/products",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "products"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 201', function () {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test('AI fields are present', function () {",
+              "  const jsonData = pm.response.json();",
+              "  pm.expect(jsonData.category_source).to.eql('ai');",
+              "  pm.expect(jsonData).to.have.property('category');",
+              "  pm.expect(jsonData).to.have.property('category_confidence');",
+              "  pm.expect(jsonData).to.have.property('needs_review');",
+              "  pm.expect(jsonData.category_confidence).to.be.a('number');",
+              "  pm.collectionVariables.set('aiProductId', jsonData.id);",
+              "  pm.collectionVariables.set('similarBaseId', jsonData.id);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. AI prediction low confidence (< 0.60, needs review)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Mystery Item\",\n  \"price\": 99,\n  \"in_stock\": true,\n  \"tags\": [\"misc\"],\n  \"description\": \"Generic product item for daily use\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/products",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "products"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 201', function () {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test('Low confidence AI prediction is flagged for review', function () {",
+              "  const jsonData = pm.response.json();",
+              "  pm.expect(jsonData.category_source).to.eql('ai');",
+              "  pm.expect(jsonData.category_confidence).to.be.below(0.60);",
+              "  pm.expect(jsonData.needs_review).to.eql(true);",
+              "  pm.expect(jsonData.message).to.include('confirm');",
+              "  pm.collectionVariables.set('lowConfidenceProductId', jsonData.id);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. AI prediction confidence >= 0.60 (no review)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Cotton T-Shirt\",\n  \"price\": 499,\n  \"in_stock\": true,\n  \"tags\": [\"clothing\"],\n  \"description\": \"men's cotton t-shirt casual wear breathable fabric clothing jeans jacket\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/products",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "products"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 201', function () {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test('High confidence AI prediction does not need review', function () {",
+              "  const jsonData = pm.response.json();",
+              "  pm.expect(jsonData.category_source).to.eql('ai');",
+              "  pm.expect(jsonData.category_confidence).to.be.at.least(0.60);",
+              "  pm.expect(jsonData.needs_review).to.eql(false);",
+              "  pm.expect(jsonData).to.not.have.property('message');",
+              "});",
+              "",
+              "// NOTE: With the included small 40-row model, this input may score below 0.60.",
+              "// If it fails, use the helper command documented in the report to find/create a",
+              "// suitable >=0.60 input for the current model, then rerun. Do not falsify results."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Get all products",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/products",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "products"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response is an array of products', function () {",
+              "  const jsonData = pm.response.json();",
+              "  pm.expect(jsonData).to.be.an('array');",
+              "  pm.expect(jsonData.length).to.be.above(0);",
+              "  pm.expect(jsonData[0]).to.have.property('id');",
+              "  pm.expect(jsonData[0]).to.have.property('name');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Get one product by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/products/{{userProductId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "products", "{{userProductId}}"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Returned product has expected fields', function () {",
+              "  const jsonData = pm.response.json();",
+              "  pm.expect(jsonData.id).to.eql(Number(pm.collectionVariables.get('userProductId')));",
+              "  pm.expect(jsonData).to.have.property('name');",
+              "  pm.expect(jsonData).to.have.property('price');",
+              "  pm.expect(jsonData.category_source).to.eql('user');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Get similar products (existing ID)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/products/{{similarBaseId}}/similar",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "products", "{{similarBaseId}}", "similar"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('similar_products is an array with length <= 3', function () {",
+              "  const jsonData = pm.response.json();",
+              "  pm.expect(jsonData).to.have.property('product_id');",
+              "  pm.expect(jsonData.similar_products).to.be.an('array');",
+              "  pm.expect(jsonData.similar_products.length).to.be.at.most(3);",
+              "  if (jsonData.similar_products.length > 0) {",
+              "    pm.expect(jsonData.similar_products[0]).to.have.property('id');",
+              "    pm.expect(jsonData.similar_products[0]).to.have.property('name');",
+              "    pm.expect(jsonData.similar_products[0]).to.have.property('description');",
+              "    pm.expect(jsonData.similar_products[0]).to.have.property('similarity_score');",
+              "  }",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Get similar products (nonexistent ID)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/products/99999/similar",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "products", "99999", "similar"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 404', function () {",
+              "  pm.response.to.have.status(404);",
+              "});",
+              "",
+              "pm.test('Error response is JSON', function () {",
+              "  const jsonData = pm.response.json();",
+              "  pm.expect(jsonData).to.have.property('status', 'error');",
+              "  pm.expect(jsonData).to.have.property('product_id', 99999);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
